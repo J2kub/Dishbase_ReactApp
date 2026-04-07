@@ -1,0 +1,86 @@
+/*
+ * Autor: Jakub Glončák (xgloncj00)
+ * Dátum: 14.12.2025
+ */
+/* src/components/Skeleton.css */
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.skeleton-card,
+.skeleton-board {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.skeleton-card {
+    min-height: 120px;
+}
+
+.skeleton-header {
+    margin-bottom: 12px;
+}
+
+.skeleton-title {
+    height: 24px;
+    width: 70%;
+    background: linear-gradient(
+            90deg,
+            var(--border-light) 0%,
+            #e8e8e8 50%,
+            var(--border-light) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton-meta {
+    display: flex;
+    gap: 12px;
+}
+
+.skeleton-text {
+    height: 16px;
+    background: linear-gradient(
+            90deg,
+            var(--border-light) 0%,
+            #e8e8e8 50%,
+            var(--border-light) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton-text.short {
+    width: 80px;
+}
+
+.skeleton-board {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+}
+
+.skeleton-board .skeleton-text {
+    height: 18px;
+    width: 60%;
+}

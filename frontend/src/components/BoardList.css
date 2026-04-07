@@ -1,0 +1,155 @@
+/**
+ * Autor: Jakub Gloncak (xgloncj00)
+ * Dátum: 14.12.2025
+ */
+/* src/components/BoardList.css */
+
+.boards-sidebar {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 16px;
+
+    /* Glassmorphism Sidebar */
+    background: var(--bg-sidebar);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-right: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+.boards-header {
+    margin-bottom: 24px;
+    padding: 0 12px 12px 12px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.boards-header h2 {
+    color: var(--text-secondary); /* Jemne siva, nie cierna */
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+}
+
+/* LIST */
+.boards-list {
+    display: flex; flex-direction: column; gap: 8px;
+    flex: 1;
+}
+
+/* --- PILL ITEM DESIGN --- */
+.board-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 16px; /* Pill shape */
+
+    /* Farba textu poddla premennej (tmava v night alebo light v dennej)*/
+    color: var(--text-sidebar);
+
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid transparent;
+    font-weight: 500;
+}
+
+/* Hover Effect */
+.board-item:hover {
+    background: var(--hover-bg); /* Jemne podfarbenie */
+    transform: translateX(4px);
+}
+
+/* ACTIVE STATE - Oranžová */
+.board-item.active {
+    background: var(--primary-orange);
+    color: white !important; /* Vzdy biela ked je aktivne */
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
+    font-weight: 600;
+}
+
+/* --- IMAGE BUBBLE --- */
+.board-icon-bubble {
+    width: 32px; height: 32px;
+    border-radius: 10px; /* Jemne zaobleny stvorec */
+    overflow: hidden;
+    margin-right: 12px;
+    background: var(--hover-bg);
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--text-secondary);
+}
+
+.board-icon-img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.8;
+    filter: grayscale(30%);
+    transition: all 0.3s ease;
+}
+
+/* Active Bubble */
+.board-item.active .board-icon-bubble {
+    background: rgba(255,255,255,0.2); /* Priesvitna biela */
+    border-color: rgba(255,255,255,0.4);
+}
+
+.board-item.active .board-icon-img {
+    opacity: 1; filter: none;
+}
+
+/* TEXT */
+.board-name {
+    flex: 1; font-size: 15px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* COUNT BADGE */
+.board-count {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 8px;
+    background: var(--hover-bg);
+    color: var(--text-secondary);
+}
+
+.board-item.active .board-count {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+/* ACTIONS */
+.board-delete-btn {
+    opacity: 0; margin-left: 8px; background: none; border: none; cursor: pointer;
+    font-size: 18px; color: var(--text-muted); transition: all 0.2s;
+}
+.board-delete-btn:hover { color: #ff4757; transform: scale(1.2); }
+.board-item:hover .board-delete-btn { opacity: 1; }
+
+/* ADD BUTTON */
+.board-add-btn {
+    margin-top: 16px; padding: 14px;
+    border: 1px dashed var(--border-light); border-radius: 12px;
+    background: transparent; color: var(--text-secondary);
+    cursor: pointer; width: 100%; transition: all 0.2s;
+    font-weight: 600; font-size: 14px;
+}
+.board-add-btn:hover {
+    border-color: var(--primary-orange); color: var(--primary-orange); background: rgba(255,107,53,0.05);
+}
+
+/* Inputs */
+.board-add-input {
+    margin-top: 16px; padding: 12px; border-radius: 12px; border: 2px solid var(--primary-orange);
+    background: var(--bg-card); color: var(--text-primary); width: 100%; outline: none;
+}
+.board-edit-input {
+    background: transparent; border: none; border-bottom: 1px solid var(--text-primary);
+    color: var(--text-primary); width: 100%; outline: none; font-weight: 600;
+}
+.board-item.active .board-edit-input {
+    border-color: white; color: white;
+}

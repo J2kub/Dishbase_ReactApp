@@ -1,0 +1,80 @@
+/*
+ * Autor: Jakub Glončák (xgloncj00)
+ * Dátum: 14.12.2025
+ */
+/* src/App.css */
+
+.app-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Loading State */
+.app-container.loading {
+    justify-content: center;
+    align-items: center;
+}
+
+.loader {
+    font-size: 24px;
+    color: var(--primary-orange);
+    font-weight: 600;
+}
+
+/* Main Layout */
+.main-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    overflow: hidden;
+    transition: grid-template-columns var(--transition-normal);
+}
+
+.main-layout.filter-active {
+    grid-template-columns: 25% 45% 30%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: 35% 65%;
+    }
+
+    .main-layout.filter-active {
+        grid-template-columns: 25% 45% 30%;
+    }
+}
+/* Drag Overlay */
+.recipe-drag-overlay {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: var(--primary-orange);
+    color: var(--text-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    font-weight: 600;
+    cursor: grabbing;
+    transform: rotate(-2deg);
+    animation: dragPulse 0.5s ease infinite alternate;
+}
+
+@keyframes dragPulse {
+    from {
+        transform: rotate(-2deg) scale(1);
+    }
+    to {
+        transform: rotate(-2deg) scale(1.05);
+    }
+}
+
+.drag-icon {
+    font-size: 24px;
+}
+
+.drag-name {
+    font-size: 16px;
+}
